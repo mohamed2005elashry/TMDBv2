@@ -1,0 +1,37 @@
+$kind: http-request
+name: Get Person Details (Actor/Director)
+url: "{{base_url}}/person/75"
+method: GET
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Person biographical fields are valid\", function () {\r
+
+      \    const jsonData = pm.response.json();\r
+
+      \r
+
+      \    pm.expect(jsonData.name).to.be.a(\"string\").and.not.empty;\r
+
+      \    pm.expect(jsonData).to.have.property(\"biography\").that.is.a(\"string\");\r
+
+      \    pm.expect(jsonData).to.have.property(\"birthday\");\r
+
+      \    pm.expect(jsonData).to.have.property(\"place_of_birth\");\r
+
+      \    pm.expect(jsonData).to.have.property(\"known_for_department\").that.is.a(\"string\");\r
+
+      \    pm.expect(jsonData.popularity).to.be.a(\"number\");\r
+
+      \    pm.expect(jsonData.also_known_as).to.be.an(\"array\");\r
+
+      });"
+    language: text/javascript
+order: 11000

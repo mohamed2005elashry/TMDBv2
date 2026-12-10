@@ -1,0 +1,48 @@
+$kind: http-request
+url: "{{bookURL}}/Library/Addbook.php"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \r
+
+    \"name\": \"{{bookname}}\",\r
+
+    \"isbn\": \"{{isbn}}\",\r
+
+    \"aisle\": \"{{aisle}}\",\r
+
+    \"author\": \"{{author}}\"\r
+
+    }\r\n"
+scripts:
+  - type: afterResponse
+    code: "var resp=pm.response.json();\r
+
+      pm.collectionVariables.set(\"bookid\", resp.ID);\r
+
+      \r
+
+      pm.test(\"Status test\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      pm.test(\"check json response as expcted\", function(){\r
+
+      \    pm.expect(resp).to.have.property(\"Msg\", \"successfully added\");\r
+
+      })"
+    language: text/javascript
+  - type: beforeRequest
+    code: "pm.collectionVariables.set(\"bookname\", \"book1\");\r
+
+      pm.collectionVariables.set(\"isbn\", \"isbn\");\r
+
+      pm.collectionVariables.set(\"aisle\", \"{{$randomInt}}\");\r
+
+      pm.collectionVariables.set(\"author\", \"author1\");"
+    language: text/javascript
+order: 1000

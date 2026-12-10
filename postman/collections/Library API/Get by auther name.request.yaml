@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{bookURL}}/Library/GetBook.php?AuthorName={{author}}"
+method: GET
+queryParams:
+  AuthorName: "{{author}}"
+order: 2000

@@ -1,0 +1,39 @@
+$kind: http-request
+url: "{{base_url}}/search/tv?query=breaking+bad&language=en-US"
+method: GET
+queryParams:
+  query: breaking+bad
+  language: en-US
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Results array is not empty and has required fields\", function () {\r
+
+      \    const jsonData = pm.response.json();\r
+
+      \    pm.expect(jsonData.results).to.be.an(\"array\").that.is.not.empty;\r
+
+      \r
+
+      \    jsonData.results.forEach(show => {\r
+
+      \        pm.expect(show.id).to.be.a(\"number\");\r
+
+      \        pm.expect(show.name).to.be.a(\"string\").and.not.empty;\r
+
+      \        pm.expect(show).to.have.property(\"first_air_date\");\r
+
+      \        pm.expect(show).to.have.property(\"overview\");\r
+
+      \    });\r
+
+      });"
+    language: text/javascript
+order: 3000

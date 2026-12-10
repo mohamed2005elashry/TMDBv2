@@ -1,0 +1,33 @@
+$kind: http-request
+url: "{{base_url}}/movie/550"
+method: GET
+headers:
+  - key: ""
+    value: ""
+    disabled: false
+    description: ""
+  - key: ""
+    value: ""
+    disabled: false
+    description: ""
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response is Fight Club (ID 550)\", function () {\r
+
+      \    const jsonData = pm.response.json();\r
+
+      \    pm.expect(jsonData.id).to.eql(550);\r
+
+      \    pm.expect(jsonData.title).to.eql(\"Fight Club\");\r
+
+      });"
+    language: text/javascript
+order: 1000

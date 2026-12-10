@@ -1,0 +1,63 @@
+$kind: http-request
+url: "{{base_url}}/movie/now_playing?language=en-US&page=1"
+method: GET
+queryParams:
+  language: en-US
+  page: "1"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Dates object and results are valid and within date range\", function () {\r
+
+      \    const jsonData = pm.response.json();\r
+
+      \r
+
+      \    pm.expect(jsonData.results).to.be.an(\"array\").that.is.not.empty;\r
+
+      \    pm.expect(jsonData.dates).to.be.an(\"object\");\r
+
+      \    pm.expect(jsonData.dates).to.have.property(\"minimum\");\r
+
+      \    pm.expect(jsonData.dates).to.have.property(\"maximum\");\r
+
+      \r
+
+      \    const minDate = new Date(jsonData.dates.minimum);\r
+
+      \    const maxDate = new Date(jsonData.dates.maximum);\r
+
+      \r
+
+      \    jsonData.results.forEach(movie => {\r
+
+      \        pm.expect(movie.id).to.be.a(\"number\");\r
+
+      \        pm.expect(movie.title).to.be.a(\"string\").and.not.empty;\r
+
+      \        pm.expect(movie).to.have.property(\"release_date\");\r
+
+      \        pm.expect(movie).to.have.property(\"vote_count\").that.is.a(\"number\");\r
+
+      \r
+
+      \        if (movie.release_date) {\r
+
+      \            const releaseDate = new Date(movie.release_date);\r
+
+      \            pm.expect(releaseDate.getTime()).to.be.at.most(maxDate.getTime());\r
+
+      \        }\r
+
+      \    });\r
+
+      });"
+    language: text/javascript
+order: 10000

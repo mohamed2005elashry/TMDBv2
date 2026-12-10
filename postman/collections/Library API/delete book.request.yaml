@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{bookURL}}/Library/DeleteBook.php"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \ \r
+
+    \"ID\" : \"{{bookid}}\"\r
+
+    \ \r
+
+    } \r\n"
+order: 4000

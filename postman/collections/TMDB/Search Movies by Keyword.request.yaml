@@ -1,0 +1,65 @@
+$kind: http-request
+url: |
+  {{base_url}}/search/movie?query=inception&language=en-US
+method: GET
+queryParams:
+  query: inception
+  language: |
+    en-US
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Results array exists and total_results > 0\", function () {\r
+
+      \    const jsonData = pm.response.json();\r
+
+      \    pm.expect(jsonData.results).to.be.an(\"array\").that.is.not.empty;\r
+
+      \    pm.expect(jsonData.total_results).to.be.above(0);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Each movie has required fields and relevant title\", function () {\r
+
+      \    const jsonData = pm.response.json();\r
+
+      \    jsonData.results.forEach(movie => {\r
+
+      \        pm.expect(movie).to.have.all.keys(\r
+
+      \            ...Object.keys(movie)\r
+
+      \        );\r
+
+      \        pm.expect(movie.id).to.be.a(\"number\");\r
+
+      \        pm.expect(movie.title).to.be.a(\"string\").and.not.empty;\r
+
+      \        pm.expect(movie).to.have.property(\"release_date\");\r
+
+      \        pm.expect(movie).to.have.property(\"overview\");\r
+
+      \    });\r
+
+      \r
+
+      \    const hasRelevantTitle = jsonData.results.some(movie =>\r
+
+      \        movie.title.toLowerCase().includes(\"inception\")\r
+
+      \    );\r
+
+      \    pm.expect(hasRelevantTitle).to.be.true;\r
+
+      });"
+    language: text/javascript
+order: 2000

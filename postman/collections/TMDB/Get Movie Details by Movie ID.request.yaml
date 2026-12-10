@@ -1,0 +1,42 @@
+$kind: http-request
+url: "{{base_url}}/movie/550"
+method: GET
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Validate movie details, genres, production_companies, budget and revenue\", function () {\r
+
+      \    const jsonData = pm.response.json();\r
+
+      \r
+
+      \    pm.expect(jsonData).to.have.property(\"title\").that.is.a(\"string\").and.not.empty;\r
+
+      \    pm.expect(jsonData).to.have.property(\"overview\").that.is.a(\"string\");\r
+
+      \    pm.expect(jsonData).to.have.property(\"release_date\").that.is.a(\"string\");\r
+
+      \    pm.expect(jsonData).to.have.property(\"runtime\").that.is.a(\"number\");\r
+
+      \r
+
+      \    pm.expect(jsonData.genres).to.be.an(\"array\").that.is.not.empty;\r
+
+      \    pm.expect(jsonData.production_companies).to.be.an(\"array\");\r
+
+      \r
+
+      \    pm.expect(jsonData).to.have.property(\"budget\").that.is.a(\"number\");\r
+
+      \    pm.expect(jsonData).to.have.property(\"revenue\").that.is.a(\"number\");\r
+
+      });"
+    language: text/javascript
+order: 4000

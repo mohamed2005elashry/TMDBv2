@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{bookURL}}/Library/GetBook.php?ID={{bookid}}"
+method: GET
+queryParams:
+  - key: ID
+    value: "{{bookid}}"
+    disabled: false
+    description: ""
+order: 3000

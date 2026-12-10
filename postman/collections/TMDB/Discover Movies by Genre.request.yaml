@@ -1,0 +1,51 @@
+$kind: http-request
+url: "{{base_url}}/discover/movie? with_genres=28&sort_by=popularity.desc"
+method: GET
+queryParams:
+  " with_genres": "28"
+  sort_by: popularity.desc
+scripts:
+  - type: afterResponse
+    code: "const expectedGenreId = 28;\r
+
+      \r
+
+      pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Pagination and results filtered by genre_id\", function () {\r
+
+      \    const jsonData = pm.response.json();\r
+
+      \r
+
+      \    pm.expect(jsonData).to.have.property(\"page\").that.is.a(\"number\");\r
+
+      \    pm.expect(jsonData).to.have.property(\"total_pages\").that.is.a(\"number\");\r
+
+      \    pm.expect(jsonData).to.have.property(\"total_results\").that.is.a(\"number\");\r
+
+      \    pm.expect(jsonData.results).to.be.an(\"array\").that.is.not.empty;\r
+
+      \r
+
+      \    jsonData.results.forEach(movie => {\r
+
+      \        pm.expect(movie.id).to.be.a(\"number\");\r
+
+      \        pm.expect(movie.title).to.be.a(\"string\").and.not.empty;\r
+
+      \        pm.expect(movie.vote_average).to.be.a(\"number\");\r
+
+      \        pm.expect(movie.genre_ids).to.be.an(\"array\").that.includes(expectedGenreId);\r
+
+      \    });\r
+
+      });"
+    language: text/javascript
+order: 9000

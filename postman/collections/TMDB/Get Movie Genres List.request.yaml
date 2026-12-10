@@ -1,0 +1,40 @@
+$kind: http-request
+url: "{{base_url}}/genre/movie/list?language=en"
+method: GET
+queryParams:
+  language: en
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Genres array is not empty and contains Action, Comedy, Drama\", function () {\r
+
+      \    const jsonData = pm.response.json();\r
+
+      \    pm.expect(jsonData.genres).to.be.an(\"array\").that.is.not.empty;\r
+
+      \r
+
+      \    const genreNames = jsonData.genres.map(g => g.name);\r
+
+      \    pm.expect(genreNames).to.include.members([\"Action\", \"Comedy\", \"Drama\"]);\r
+
+      \r
+
+      \    jsonData.genres.forEach(genre => {\r
+
+      \        pm.expect(genre.id).to.be.a(\"number\");\r
+
+      \        pm.expect(genre.name).to.be.a(\"string\").and.not.empty;\r
+
+      \    });\r
+
+      });"
+    language: text/javascript
+order: 8000

@@ -1,0 +1,35 @@
+$kind: http-request
+url: "{{base_url}}/account/75/watchlist"
+method: POST
+body:
+  type: json
+  content: "{  \"media_type\": \"movie\",  \"media_id\": 550,  \"watchlist\": true} \r\n"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 201 (Created) or 200 (OK if already in watchlist)\", function () {\r
+
+      \    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response confirms success, status_message, and request payload values\", function () {\r
+
+      \    const jsonData = pm.response.json();\r
+
+      \    const reqBody = JSON.parse(pm.request.body.raw);\r
+
+      \r
+
+      \    pm.expect(jsonData.success).to.be.true;\r
+
+      \    pm.expect(jsonData.status_message).to.be.a(\"string\").and.not.empty;\r
+
+      \    pm.expect(reqBody.media_type).to.eql(\"movie\");\r
+
+      \    pm.expect(reqBody.media_id).to.eql(550);\r
+
+      });"
+    language: text/javascript
+order: 12000
